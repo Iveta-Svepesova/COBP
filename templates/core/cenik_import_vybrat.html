@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head><title>Vybrat šablonu</title></head>
+<body>
+  <h1>📥 Nahrát nový ceník</h1>
+  <a href="/">← Zpět</a>
+  <hr>
+  <p>Vyberte šablonu ceníku:</p>
+  {% for cenik in ceniky %}
+    <div>
+      <a href="{% url 'cenik_import' cenik.pk %}">📥 {{ cenik.nazev }} — {{ cenik.dodavatel }}</a>
+    </div>
+    <hr>
+  {% empty %}
+    <p>Žádné šablony.</p>
+  {% endfor %}
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Top ceny – {{ analyza.nazev }}</title>
+  <style>
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 6px 10px; text-align: left; }
+    th { background: #f0f0f0; }
+    tr:nth-child(even) { background: #fafafa; }
+    .top-cena { background-color: #d4edda; color: #155724; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>🏆 Top ceny – {{ analyza.nazev }}</h1>
+  <a href="/">← Zpět</a> |
+  <a href="{% url 'analyza_detail' analyza.pk %}">📊 Zobrazit všechny ceny</a>
+  <hr>
+
+  <table>
+    <thead>
+      <tr>
+        <th>CODE</th>
+        <th>Top cena</th>
+        <th>Dodavatel</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for radek in radky %}
+        <tr>
+          <td>{{ radek.code }}</td>
+          <td class="top-cena">{{ radek.top_cena }}</td>
+          <td>{{ radek.top_dodavatel }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="3">Žádná data.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>

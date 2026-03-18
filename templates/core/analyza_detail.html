@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{{ analyza.nazev }}</title>
+  <style>
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 6px 10px; text-align: left; }
+    th { background: #f0f0f0; }
+    tr:nth-child(even) { background: #fafafa; }
+  </style>
+</head>
+<body>
+  <h1>📊 {{ analyza.nazev }}</h1>
+  <a href="/">← Zpět</a> |
+  <a href="{% url 'analyza_smazat' analyza.pk %}">🗑 Smazat</a>
+  <hr>
+
+  <table>
+    <thead>
+      <tr>
+        <th>CODE</th>
+        {% for sloupec in sloupce_cen %}
+          <th>{{ sloupec }}</th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for radek in radky %}
+        <tr>
+          <td>{{ radek.code }}</td>
+          {% for bunka in radek.bunky %}
+            <td style="{% if bunka.barva == 'green' %}background-color:#d4edda;color:#155724;font-weight:bold;{% elif bunka.barva == 'red' %}background-color:#f8d7da;color:#721c24;font-weight:bold;{% endif %}">
+              {{ bunka.hodnota }}
+            </td>
+          {% endfor %}
+        </tr>
+      {% empty %}
+        <tr><td colspan="99">Žádná data.</td></tr>
+      {% endfor %}
+    </tbody>

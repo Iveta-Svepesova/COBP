@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><title>Smazat analýzu</title></head>
+<body>
+  <h1>Smazat analýzu</h1>
+  <p>Opravdu chcete smazat analýzu <b>{{ analyza.nazev }}</b>?</p>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit">🗑 Ano, smazat</button>
+    <a href="/">Zrušit</a>
+  </form>
+</body>
+</html>

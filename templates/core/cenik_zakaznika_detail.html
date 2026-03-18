@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Ceník – {{ zakaznik.nazev }}</title>
+  <style>
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 6px 10px; text-align: left; }
+    th { background: #f0f0f0; }
+    tr:nth-child(even) { background: #fafafa; }
+  </style>
+</head>
+<body>
+  <h1>👤 Ceník pro {{ zakaznik.nazev }}</h1>
+  <p>Analýza: <b>{{ cenik_obj.analyza.nazev }}</b> | Vytvořeno: {{ cenik_obj.vytvoreno|date:"d.m.Y H:i" }}</p>
+  <a href="{% url 'zakaznici_list' %}">← Zpět</a> |
+  <a href="{% url 'cenik_zakaznika_export' zakaznik.pk cenik_obj.pk %}">📥 Export do Excelu</a>
+  <hr>
+  <table>
+    <thead>
+      <tr>
+        <th>CODE</th>
+        <th>Top cena</th>
+        <th>Dodavatel</th>
+        <th>Cena zákazník</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for radek in radky %}
+        <tr>
+          <td>{{ radek.code }}</td>
+          <td>{{ radek.top_cena }}</td>
+          <td>{{ radek.top_dodavatel }}</td>
+          <td><b>{{ radek.cena_zakaznik }}</b></td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="4">Žádná data.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>

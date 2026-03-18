@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head><title>Zákazníci</title></head>
+<body>
+  <h1>👥 Zákazníci</h1>
+  <a href="/">← Zpět</a>
+  <hr>
+  <a href="{% url 'zakaznik_pridat' %}">+ Přidat zákazníka</a>
+  <hr>
+  {% for zakaznik in zakaznici %}
+    <div>
+      <h3>{{ zakaznik.nazev }}</h3>
+      <a href="{% url 'prirazky_edit' zakaznik.pk %}">⚙️ Přirážky</a>
+      <hr style="border:none;border-top:1px solid #eee;">
+      <b>Ceníky zákazníka:</b><br>
+      {% for cenik in zakaznik.ceniky.all %}
+        {{ cenik.analyza.nazev }} ({{ cenik.vytvoreno|date:"d.m.Y" }})
+        <a href="{% url 'cenik_zakaznika_detail' zakaznik.pk cenik.pk %}">👁 Zobrazit</a> |
+        <a href="{% url 'cenik_zakaznika_export' zakaznik.pk cenik.pk %}">📥 Export</a><br>
+        <a href="{% url 'cenik_zakaznika_smazat' zakaznik.pk cenik.pk %}">🗑 Smazat</a><br>
+      {% empty %}
+        <i>Zatím žádné ceníky.</i><br>
+      {% endfor %}
+      <br>
+      <b>Vytvořit nový ceník z analýzy:</b><br>
+      {% for analyza in analyzy %}
+        <a href="{% url 'cenik_zakaznika_vytvorit' zakaznik.pk analyza.pk %}">➕ {{ analyza.nazev }}</a><br>
+      {% endfor %}
+      <br>
+      <a href="{% url 'zakaznik_smazat' zakaznik.pk %}">🗑 Smazat zákazníka</a>
+    </div>
+    <hr>
+  {% empty %}
+    <p>Zatím žádní zákazníci.</p>
+  {% endfor %}
+</body>
+</html>

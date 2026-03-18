@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head><title>Přidat zákazníka</title></head>
+<body>
+  <h1>Přidat zákazníka</h1>
+  <a href="{% url 'zakaznici_list' %}">← Zpět</a>
+  <hr>
+  {% if messages %}
+    {% for msg in messages %}<p style="color:red">{{ msg }}</p>{% endfor %}
+  {% endif %}
+  <form method="post">
+    {% csrf_token %}
+    <p><label>Název zákazníka:</label><br>
+    <input type="text" name="nazev" style="width:300px"></p>
+    <button type="submit">✅ Uložit</button>
+  </form>
+</body>
+</html>

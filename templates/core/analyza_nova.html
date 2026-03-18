@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head><title>Nová analýza</title></head>
+<body>
+  <h1>Nová analýza</h1>
+  <a href="/">← Zpět</a>
+  <hr>
+
+  {% if messages %}
+    {% for msg in messages %}<p style="color:red">{{ msg }}</p>{% endfor %}
+  {% endif %}
+
+  <form method="post">
+    {% csrf_token %}
+    <p>
+      <label>Název analýzy:</label><br>
+      <input type="text" name="nazev" style="width:300px">
+    </p>
+    <p><b>Vyberte ceníky k porovnání (min. 2):</b></p>
+    {% for imp in importy %}
+      <label>
+        <input type="checkbox" name="importy" value="{{ imp.pk }}">
+        <b>{{ imp.sablona.nazev }}</b> — {{ imp.sablona.dodavatel }}
+        <small>(nahráno {{ imp.nahrano|date:"d.m.Y H:i" }})</small>
+      </label><br>
+    {% empty %}
+      <p>Žádné nahrané ceníky.</p>
+    {% endfor %}
+    <br>
+    <button type="submit">✅ Vytvořit analýzu</button>
+  </form>
+</body>
+</html>

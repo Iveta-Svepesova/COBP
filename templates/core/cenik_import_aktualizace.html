@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head><title>Aktualizace ceníků</title></head>
+<body>
+  <h1>🔄 Aktualizace ceníků</h1>
+  <hr>
+  <p>Nový ceník <b>{{ sablona.nazev }}</b> byl úspěšně nahrán. Tento ceník ovlivňuje:</p>
+
+  <p><b>Analýzy:</b></p>
+  <ul>
+    {% for analyza in dotcene_analyzy %}
+      <li>{{ analyza.nazev }}</li>
+    {% endfor %}
+  </ul>
+
+  <p><b>Zákazníci:</b></p>
+  <ul>
+    {% for zakaznik in dotceni_zakaznici %}
+      <li>{{ zakaznik.nazev }}</li>
+    {% endfor %}
+  </ul>
+
+  <p>Chcete automaticky aktualizovat všechny analýzy a ceníky zákazníků s novými daty?</p>
+
+  <form method="post" action="{% url 'cenik_import' sablona.pk %}">
+    {% csrf_token %}
+    <input type="hidden" name="potvrdit_aktualizaci" value="1">
+    <input type="hidden" name="novy_import_pk" value="{{ novy_import.pk }}">
+    <button type="submit">✅ Ano, aktualizovat vše</button>
+    <a href="{% url 'cenik_detail' novy_import.pk %}">⏭ Ne, přeskočit</a>
+  </form>
+</body>
+</html>

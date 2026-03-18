@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><title>Import ceníku</title></head>
+<body>
+  <h2>Import do šablony: {{ sablona.nazev }}</h2>
+  <p>Očekávané sloupce: <strong>{{ ocekavane_sloupce|join:", " }}</strong></p>
+  
+  {% if messages %}
+    {% for message in messages %}
+      <p style="color:{% if message.tags == 'error' %}red{% else %}green{% endif %}">{{ message }}</p>
+    {% endfor %}
+  {% endif %}
+
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Nahrát</button>
+    <a href="{% url 'home' %}">Zrušit</a>
+  </form>
+</body>
+</html>

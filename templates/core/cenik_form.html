@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head><title>{{ akce }} šablonu</title></head>
+<body>
+  <h2>{{ akce }} šablonu</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <h3>Sloupce</h3>
+    <div id="sloupce">
+      {% if sloupce %}
+        {% for s in sloupce %}
+          <input type="text" name="sloupce" value="{{ s}}" placeholder="Název sloupce"><br>
+        {% endfor %}
+      {% else %}
+        <input type="text" name="sloupce" placeholder="Název sloupce"><br>
+      {% endif %}
+    </div>
+    <button type="button" onclick="pridatSloupec()">+ Přidat sloupec</button>
+    <br><br>
+    <button type="submit">{{ akce }}</button>
+    <a href="{% url 'home' %}">Zrušit</a>
+  </form>
+
+  <script>
+    function pridatSloupec() {
+      const div = document.getElementById('sloupce');
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.name = 'sloupce';
+      input.placeholder = 'Název sloupce';
+      div.appendChild(document.createElement('br'));
+      div.appendChild(input);
+    }
+  </script>
+</body>
+</html>

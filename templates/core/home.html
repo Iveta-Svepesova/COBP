@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head><title>Ceníky</title></head>
+<body>
+  <h1>Ahoj, {{ user.username }}!</h1>
+  <a href="/accounts/logout/">Odhlásit se</a>
+  <hr>
+
+  <!-- ZÁLOŽKY -->
+  <a href="#sablony" onclick="prepnout('sablony')"><b>📋 Šablony</b></a> &nbsp;|&nbsp;
+  <a href="#ceniky" onclick="prepnout('ceniky')"><b>📄 Ceníky</b></a> &nbsp;|&nbsp;
+  <a href="#analyzy" onclick="prepnout('analyzy')"><b>📊 Analýzy</b></a> &nbsp;|&nbsp;
+  <a href="#zakaznici" onclick="prepnout('zakaznici')"><b>👥 Zákazníci</b></a>
+  <hr>
+
+  <!-- ZÁLOŽKA 1: ŠABLONY -->
+  <div id="sablony">
+    <h2>Šablony ceníků</h2>
+    <a href="{% url 'cenik_pridat' %}">+ Přidat šablonu</a>
+    <hr>
+    {% for cenik in ceniky %}
+      <div>
+        <h3>{{ cenik.nazev }}</h3>
+        <p>Dodavatel: {{ cenik.dodavatel }} | Typ: {{ cenik.typ_souboru }}</p>
+        <p>Sloupce: {% for s in cenik.sloupce.all %}{{ s.nazev_sloupce }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+        <p>{{ cenik.poznamky }}</p>
+        <a href="{% url 'cenik_editovat' cenik.pk %}">✏️ Editovat</a> |
+        <a href="{% url 'cenik_smazat' cenik.pk %}">🗑 Smazat</a>
+      </div>
+      <hr>
+    {% empty %}
+      <p>Zatím žádné šablony.</p>
+    {% endfor %}
+  </div>
+
+  <!-- ZÁLOŽKA 2: CENÍKY -->
+  <div id="ceniky" style="display:none;">
+    <h2>Nahrané ceníky</h2>
+    <a href="{% url 'cenik_import_vybrat' %}">📥 Nahrát nový ceník</a>
+    <hr>
+    {% for import_obj in importy %}
+      <div>
+        <h3>{{ import_obj.sablona.nazev }}</h3>
+        <p>Dodavatel: {{ import_obj.sablona.dodavatel }}</p>
+        <p>Nahráno: {{ import_obj.nahrano|date:"d.m.Y H:i" }} | Poznámka: {{ import_obj.poznamka }}</p>
+        <a href="{% url 'cenik_detail' import_obj.pk %}">👁 Zobrazit</a> |
+        <a href="{% url 'import_smazat' import_obj.pk %}">🗑 Smazat</a>
+      </div>
+      <hr>
+    {% empty %}
+      <p>Zatím žádné nahrané ceníky.</p>
+    {% endfor %}
+  </div>
+
+  <!-- ZÁLOŽKA 3: ANALÝZY -->
+  <div id="analyzy" style="display:none;">
+    <h2>Analýzy</h2>
+    <a href="{% url 'analyza_nova' %}">+ Nová analýza</a>
+    <hr>
+    {% for analyza in analyzy %}
+      <div>
+        <h3>{{ analyza.nazev }}</h3>
+        <p>Vytvořeno: {{ analyza.vytvoreno|date:"d.m.Y H:i" }}</p>
+        <a href="{% url 'analyza_detail' analyza.pk %}">📊 Zobrazit</a> |
+        <a href="{% url 'analyza_top_cena' analyza.pk %}">🏆 Top cena</a> |
+        <a href="{% url 'analyza_smazat' analyza.pk %}">🗑 Smazat</a>
+      </div>
+      <hr>
+    {% empty %}
+      <p>Zatím žádné analýzy.</p>
+    {% endfor %}
+  </div>
+
+  <!-- ZÁLOŽKA 4: ZÁKAZNÍCI -->
+  <div id="zakaznici" style="display:none;">
+    <h2>Zákazníci</h2>
+    <a href="{% url 'zakaznici_list' %}">➡️ Spravovat zákazníky</a>
+  </div>
+
+  <script>
+    function prepnout(zaloha) {
+      document.getElementById('sablony').style.display = zaloha === 'sablony' ? 'block' : 'none';
+      document.getElementById('ceniky').style.display = zaloha === 'ceniky' ? 'block' : 'none';
+      document.getElementById('analyzy').style.display = zaloha === 'analyzy' ? 'block' : 'none';
+      document.getElementById('zakaznici').style.display = zaloha === 'zakaznici' ? 'block' : 'none';
+    }
+
+    const hash = window.location.hash;
+    if (hash === '#ceniky') prepnout('ceniky');
+    else if (hash === '#analyzy') prepnout('analyzy');
+    else if (hash === '#zakaznici') prepnout('zakaznici');
+  </script>
+</body>
+</html>

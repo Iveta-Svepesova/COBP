@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><title>Smazat ceník</title></head>
+<body>
+  <h1>Smazat ceník</h1>
+  <p>Opravdu chcete smazat ceník <b>{{ cenik_obj.analyza.nazev }}</b> pro zákazníka <b>{{ zakaznik.nazev }}</b>?</p>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit">🗑 Ano, smazat</button>
+    <a href="{% url 'zakaznici_list' %}">Zrušit</a>
+  </form>
+</body>
+</html>

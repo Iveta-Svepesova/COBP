@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head><title>Detail ceníku</title></head>
+<body>
+  <h2>{{ import_obj.sablona.nazev }} – {{ import_obj.nahrano|date:"d.m.Y" }}</h2>
+  <a href="{% url 'home' %}">← Zpět</a>
+  <hr>
+  <table border="1" cellpadding="5">
+    <thead>
+      <tr>
+        {% for sloupec in sloupce %}
+          <th>{{ sloupec }}</th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for radek in radky %}
+        <tr>
+          {% for bunka in radek %}
+            <td>{{ bunka }}</td>
+          {% endfor %}
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>
